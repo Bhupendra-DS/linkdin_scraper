@@ -1,0 +1,311 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 40%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 210 40% 98%;
+
+    --success: 160 84% 39%;
+    --success-foreground: 210 40% 98%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 6%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --glass-bg: 222 47% 11% / 0.7;
+    --glass-border: 217 33% 25% / 0.5;
+    --glow-primary: 217 91% 60% / 0.3;
+    --glow-success: 160 84% 39% / 0.3;
+    --glow-error: 0 84% 60% / 0.3;
+
+    --gradient-dark: linear-gradient(135deg, hsl(222 47% 6%) 0%, hsl(222 47% 11%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(222 47% 11% / 0.8) 0%, hsl(222 47% 8% / 0.6) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 40%) 0%, hsl(217 91% 55%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(217 91% 50%) 0%, hsl(280 80% 50%) 100%);
+
+    --sidebar-background: 222 47% 6%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 217 33% 17%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+    background: var(--gradient-dark) !important;
+    min-height: 100vh;
+  }
+  
+  #root {
+    min-height: 100vh;
+    width: 100%;
+    background: var(--gradient-dark);
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply relative overflow-hidden rounded-xl border border-white/10;
+    background: linear-gradient(135deg, hsl(222 47% 11% / 0.8) 0%, hsl(222 47% 8% / 0.6) 100%);
+    backdrop-filter: blur(12px);
+    box-shadow: 
+      0 8px 32px hsl(222 47% 6% / 0.4),
+      inset 0 1px 0 hsl(210 40% 98% / 0.05);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+
+  .glass-card-hover:hover {
+    @apply border-white/20;
+    box-shadow: 
+      0 12px 40px hsl(222 47% 6% / 0.5),
+      0 0 30px hsl(var(--glow-primary)),
+      inset 0 1px 0 hsl(210 40% 98% / 0.1);
+    transform: translateY(-2px);
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 30px hsl(var(--glow-primary));
+  }
+
+  .glow-success {
+    box-shadow: 0 0 30px hsl(var(--glow-success));
+  }
+
+  .glow-error {
+    box-shadow: 0 0 30px hsl(var(--glow-error));
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .text-gradient-accent {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-accent);
+  }
+
+  .btn-primary {
+    @apply relative overflow-hidden rounded-lg px-6 py-3 font-semibold text-white transition-all duration-300;
+    background: var(--gradient-primary);
+  }
+
+  .btn-primary:hover {
+    @apply shadow-lg;
+    box-shadow: 0 0 30px hsl(var(--glow-primary));
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-ghost {
+    @apply rounded-lg px-4 py-2 font-medium text-muted-foreground transition-all duration-200;
+  }
+
+  .btn-ghost:hover {
+    @apply bg-white/5 text-foreground;
+  }
+
+  .input-glass {
+    @apply rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-foreground transition-all duration-200 placeholder:text-muted-foreground;
+  }
+
+  .input-glass:focus {
+    @apply border-accent/50 outline-none ring-2 ring-accent/20;
+  }
+
+  .progress-ring {
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+  }
+
+  .console-log {
+    @apply font-mono text-sm;
+  }
+
+  .console-log-info {
+    @apply text-muted-foreground;
+  }
+
+  .console-log-success {
+    @apply text-success;
+  }
+
+  .console-log-error {
+    @apply text-destructive;
+  }
+
+  .console-log-warning {
+    @apply text-warning;
+  }
+
+  .pulse-dot {
+    @apply relative inline-flex h-3 w-3;
+  }
+
+  .pulse-dot::before {
+    @apply absolute inset-0 rounded-full bg-success opacity-75;
+    content: '';
+    animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .pulse-dot::after {
+    @apply relative inline-flex h-3 w-3 rounded-full bg-success;
+    content: '';
+  }
+
+  .stat-card {
+    @apply glass-card p-6;
+  }
+
+  .stat-value {
+    @apply text-3xl font-bold text-foreground;
+  }
+
+  .stat-label {
+    @apply text-sm font-medium text-muted-foreground;
+  }
+
+  .drag-zone {
+    @apply glass-card relative cursor-pointer border-2 border-dashed border-white/20 p-8 text-center transition-all duration-300;
+  }
+
+  .drag-zone:hover, .drag-zone-active {
+    @apply border-accent/50 bg-accent/5;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium;
+  }
+
+  .tag-success {
+    @apply bg-success/20 text-success;
+  }
+
+  .tag-error {
+    @apply bg-destructive/20 text-destructive;
+  }
+
+  .tag-pending {
+    @apply bg-muted text-muted-foreground;
+  }
+
+  .tag-processing {
+    @apply bg-accent/20 text-accent;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(217 33% 25%) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(217 33% 25%);
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(217 33% 35%);
+  }
+}
+
+@keyframes ping {
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
